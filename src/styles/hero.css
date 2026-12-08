@@ -162,7 +162,7 @@
 
   .hero-pack {
     position: absolute;
-    width: 49%;
+    width: 45%;
   }
 
   .hero-pack img {
@@ -175,14 +175,14 @@
 
   .hero-pack-sand {
     z-index: 2;
-    top: 20%;
+    top: 22%;
     left: 7%;
     transform: rotate(-13deg);
   }
 
   .hero-pack-chocolate {
     z-index: 1;
-    top: 10.5%;
+    top: 12.5%;
     left: 45.5%;
     transform: rotate(13deg);
   }
@@ -266,6 +266,51 @@
     }
   }
 
+  @media (width >= 48rem) {
+    .hero-visual [data-ingredient-id="left-cashew"] {
+      left: 0%;
+      top: 64%;
+    }
+
+    .hero-visual [data-ingredient-id="lower-almond"] {
+      left: 2%;
+    }
+
+    .hero-visual [data-ingredient-id="upper-raisin"] {
+      left: 100%;
+      top: 62%;
+    }
+
+    .hero-visual [data-ingredient-id="far-pumpkin"] {
+      left: 0%;
+      top: 62%;
+    }
+
+    .hero-visual [data-ingredient-id="high-sunflower"] {
+      left: 100%;
+      top: 62%;
+    }
+
+    .hero-visual [data-ingredient-id="right-raisin"] {
+      left: 100%;
+      top: 66%;
+    }
+  }
+
+  @media (width >= 48rem) and (width < 64rem) and (height >= 40rem) {
+    .hero-pack {
+      width: 43%;
+    }
+
+    .hero-pack-sand {
+      top: 24%;
+    }
+
+    .hero-pack-chocolate {
+      top: 14.5%;
+    }
+  }
+
   @media (width < 64rem) and (height >= 47.5rem) {
     .hero-visual {
       translate: 0 -1.85rem;
@@ -288,6 +333,10 @@
       font-size: clamp(7.5rem, min(13.3vw, 23svh), 15.5rem);
     }
 
+    .hero-copy {
+      top: -2.5rem;
+    }
+
     .hero-visual {
       position: absolute;
       top: calc(var(--hero-height) * 0.165);
@@ -302,16 +351,16 @@
     }
 
     .hero-pack {
-      width: 45%;
+      width: 30%;
     }
 
     .hero-pack-sand {
-      top: 12%;
+      top: 45%;
       left: 9%;
     }
 
     .hero-pack-chocolate {
-      top: 2%;
+      top: 43%;
       left: 46%;
     }
 

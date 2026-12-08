@@ -35,7 +35,7 @@ The build checks TypeScript and writes static files to `dist/`. Open the preview
 
 - Edit product names, prices in INR, net weights in grams, quantities, ingredient categories, and descriptions in [src/data/products.ts](src/data/products.ts). The data feeds the hero, product features, and ingredients section. Keep the existing product IDs stable.
 - Keep the supplied originals intact under `assets-original/`. Place approved WebP derivatives in `public/images/products/` using the product ID and the existing 256, 384, 512, and 768 px width naming convention. Preserve the artwork, aspect ratio, and transparency. Update the stored height if the 768 px image dimensions change. See [ASSETS.md](ASSETS.md).
-- Add approved contact and social destinations to `contactLinks` in [src/data/site.ts](src/data/site.ts). The footer omits the external links until they are configured.
+- Contact and social destinations are configured in `contactLinks` in [src/data/site.ts](src/data/site.ts). The footer currently includes hello@nutpirates.com.
 - Keep [ASSET_SOURCES.md](ASSET_SOURCES.md) and the public photo credits in sync when updating ingredient cutouts. The All Treasure Mix scene renders only explicitly approved ingredient associations.
 
 ## Deploy to Vercel
@@ -58,7 +58,7 @@ Approve the first hosted deployment before creating it. Verify the hosted page, 
 
 - Confirm the final prices, pack weights, and Dates Treasure count against the packaging being sold.
 - The All Treasure Mix packet artwork visibly states **“5gm Protein”**. Confirm that the claim is substantiated for the final product and confirm its serving basis. Supply approved replacement artwork before launch if the claim cannot be verified.
-- The source ingredient references conflict. Confirm the final ingredient composition and any applicable allergen information against the approved label before publishing additional details. The references are outside the public build.
+- The All Treasure Mix showcase uses the approved collection: almonds, cashews, dates, pumpkin seeds, sunflower seeds, golden raisins, and black raisins. Verify final label wording and applicable allergen information against approved packaging before publishing label or allergen claims. Conflicting source ingredient references remain outside the public build.
 
 ## Repository layout
 

@@ -21,6 +21,7 @@ export interface IngredientPlacement {
   drift: number
   duration: number
   desktopOnly?: boolean
+  mobileOnly?: boolean
 }
 
 const datesScene: readonly IngredientPlacement[] = [
@@ -43,15 +44,29 @@ export const brandIngredientScene: readonly IngredientPlacement[] = [
   { id: 'deep-pumpkin', ingredient: 'pumpkin-seeds', left: 80, top: 88, width: 9, rotation: 47, layer: 'background', drift: 6, duration: 1.73, desktopOnly: true },
 ]
 
-// Populate in display order only after the final All Treasure Mix formulation is approved.
-const approvedMixIngredients: readonly IngredientId[] = []
+export const editorialIngredientScene: readonly IngredientPlacement[] = [
+  { id: 'date-feature', ingredient: 'date', left: 65, top: 71, width: 24, rotation: -19, layer: 'foreground', drift: -12, duration: 2.08 },
+  { id: 'almond-feature', ingredient: 'almond', left: 19, top: 58, width: 18, rotation: 32, layer: 'foreground', drift: 10, duration: 1.86 },
+  { id: 'cashew-feature', ingredient: 'cashew', left: 88, top: 37, width: 14, rotation: 61, layer: 'foreground', drift: -8, duration: 1.65 },
+  { id: 'golden-detail', ingredient: 'golden-raisins', left: 39, top: 82, width: 8, rotation: -14, layer: 'background', drift: 9, duration: 1.76 },
+  { id: 'pumpkin-detail', ingredient: 'pumpkin-seeds', left: 12, top: 23, width: 11, rotation: -43, layer: 'background', drift: -7, duration: 1.68, desktopOnly: true },
+  { id: 'sunflower-detail', ingredient: 'sunflower-seeds', left: 72, top: 15, width: 8, rotation: 32, layer: 'background', drift: 6, duration: 1.9, desktopOnly: true },
+  { id: 'black-detail', ingredient: 'black-raisins', left: 90, top: 78, width: 8, rotation: -25, layer: 'background', drift: 6, duration: 1.8, desktopOnly: true },
+]
+
+const mixScene: readonly IngredientPlacement[] = [
+  { id: 'mix-almond', ingredient: 'almond', left: 15, top: 68, width: 23, rotation: -32, layer: 'foreground', drift: 8, duration: 1.88 },
+  { id: 'mix-cashew', ingredient: 'cashew', left: 85, top: 65, width: 22, rotation: 27, layer: 'foreground', drift: -8, duration: 2.08 },
+  { id: 'mix-date', ingredient: 'date', left: 8, top: 40, width: 16, rotation: -34, layer: 'background', drift: 5, duration: 1.92 },
+  { id: 'mix-pumpkin-seeds', ingredient: 'pumpkin-seeds', left: 29, top: 20, width: 10, rotation: 38, layer: 'background', drift: -5, duration: 1.73, desktopOnly: true },
+  { id: 'mix-sunflower-seeds', ingredient: 'sunflower-seeds', left: 76, top: 24, width: 9, rotation: -20, layer: 'background', drift: 4, duration: 1.96, desktopOnly: true },
+  { id: 'mix-golden-raisins', ingredient: 'golden-raisins', left: 91, top: 43, width: 12, rotation: 32, layer: 'background', drift: 5, duration: 1.8, mobileOnly: true },
+  { id: 'mix-black-raisins', ingredient: 'black-raisins', left: 74, top: 84, width: 11, rotation: -24, layer: 'background', drift: -4, duration: 1.65, mobileOnly: true },
+]
 
 export function getProductIngredientScene(productId: string): readonly IngredientPlacement[] {
   if (productId === 'dates-treasure') return datesScene
   if (productId !== 'all-treasure-mix') return []
 
-  return brandIngredientScene.flatMap((slot, index) => {
-    const ingredient = approvedMixIngredients[index]
-    return ingredient ? [{ ...slot, ingredient }] : []
-  })
+  return mixScene
 }

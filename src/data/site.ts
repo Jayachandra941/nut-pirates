@@ -15,5 +15,6 @@ export const navigation: readonly SiteLink[] = [
   { label: 'Contact', href: '#contact' },
 ]
 
-// Add approved contact and social destinations here when available.
-export const contactLinks: readonly SiteLink[] = []
+export const contactLinks: readonly SiteLink[] = [
+  { label: 'hello@nutpirates.com', href: 'mailto:hello@nutpirates.com' },
+]

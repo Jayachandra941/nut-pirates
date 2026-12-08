@@ -208,6 +208,15 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
         addCampaignMotion(feature, Boolean(wide))
       }
 
+      const route = root.querySelector('[data-map-route]')
+      if (route) {
+        gsap.fromTo(route, { strokeDashoffset: 8 }, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: '#our-story', start: 'top bottom', end: 'bottom top', scrub: true },
+        })
+      }
+
       const seams = gsap.utils.toArray<HTMLElement>('[data-story-seam]', root)
       const footerSeam = root.nextElementSibling?.querySelector<HTMLElement>('[data-story-seam]')
       if (footerSeam) seams.push(footerSeam)

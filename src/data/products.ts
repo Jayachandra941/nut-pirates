@@ -13,6 +13,16 @@ function packageImage(id: string, height: number): PackageImage {
 
 export const products: readonly Product[] = [
   {
+    id: 'all-treasure-mix',
+    name: 'All Treasure Mix',
+    priceInr: 35,
+    netWeightGrams: 40,
+    description: 'A mix of almonds, cashews, dates, pumpkin seeds, sunflower seeds, golden raisins and black raisins.',
+    image: packageImage('all-treasure-mix', 1150),
+    ingredients: 'Almonds, cashews, dates, pumpkin seeds, sunflower seeds, golden raisins and black raisins',
+    stage: 'chocolate',
+  },
+  {
     id: 'dates-treasure',
     name: 'Dates Treasure',
     priceInr: 10,
@@ -22,15 +32,5 @@ export const products: readonly Product[] = [
     image: packageImage('dates-treasure', 1152),
     ingredients: 'Dates',
     stage: 'sand',
-  },
-  {
-    id: 'all-treasure-mix',
-    name: 'All Treasure Mix',
-    priceInr: 35,
-    netWeightGrams: 40,
-    description: 'A mix of nuts, seeds and dry fruits.',
-    image: packageImage('all-treasure-mix', 1150),
-    ingredients: 'Nuts, seeds and dry fruits',
-    stage: 'chocolate',
   },
 ]

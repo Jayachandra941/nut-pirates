@@ -3,13 +3,16 @@ import { ingredientImages, type IngredientPlacement } from '../../data/ingredien
 
 interface FloatingIngredientProps {
   placement: IngredientPlacement
+  editorial: boolean
 }
 
-function FloatingIngredient({ placement }: FloatingIngredientProps) {
+function FloatingIngredient({ placement, editorial }: FloatingIngredientProps) {
   const image = ingredientImages[placement.ingredient]
   const asset = `${import.meta.env.BASE_URL}images/ingredients/${placement.ingredient}`
   const responsive = image.width > 192
-  const sizes = placement.layer === 'foreground'
+  const sizes = editorial
+    ? `(max-width: 47.99rem) min(${placement.width * 1.5}vw, 9rem), min(${placement.width}vw, 17rem)`
+    : placement.layer === 'foreground'
     ? '(max-width: 39.99rem) 3.5rem, (max-width: 63.99rem) 6rem, 7.5rem'
     : '(max-width: 47.99rem) 2.5rem, 4.5rem'
   const position = {
@@ -21,9 +24,10 @@ function FloatingIngredient({ placement }: FloatingIngredientProps) {
 
   return (
     <div
-      className={`floating-ingredient floating-ingredient--${placement.layer}${placement.desktopOnly ? ' floating-ingredient--desktop' : ''}`}
+      className={`floating-ingredient floating-ingredient--${placement.layer}${placement.desktopOnly ? ' floating-ingredient--desktop' : ''}${placement.mobileOnly ? ' floating-ingredient--mobile' : ''}`}
       style={position}
       data-ingredient
+      data-ingredient-id={placement.id}
       data-layer={placement.layer}
       data-drift={placement.drift}
       data-duration={placement.duration}
@@ -50,7 +54,7 @@ function FloatingIngredient({ placement }: FloatingIngredientProps) {
 
 interface IngredientFieldProps {
   placements: readonly IngredientPlacement[]
-  appearance?: 'hero' | 'product'
+  appearance?: 'hero' | 'product' | 'editorial'
 }
 
 export function IngredientField({ placements, appearance = 'product' }: IngredientFieldProps) {
@@ -59,7 +63,7 @@ export function IngredientField({ placements, appearance = 'product' }: Ingredie
   return (
     <div className={`ingredient-field ingredient-field--${appearance}`} aria-hidden="true" data-ingredient-field>
       {placements.map((placement) => (
-        <FloatingIngredient key={placement.id} placement={placement} />
+        <FloatingIngredient key={placement.id} placement={placement} editorial={appearance === 'editorial'} />
       ))}
     </div>
   )

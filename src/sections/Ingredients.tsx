@@ -1,22 +1,23 @@
-import { Container } from '../components/layout/Container'
-import { SectionHeading } from '../components/ui/SectionHeading'
-import { products } from '../data/products'
+import { IngredientField } from '../components/product/IngredientField'
+import { editorialIngredientScene } from '../data/ingredientScenes'
 
 export function Ingredients() {
   return (
-    <section aria-labelledby="ingredients-heading" className="story-transition story-transition--ingredients bg-canvas py-section">
+    <section id="ingredients" tabIndex={-1} aria-labelledby="ingredients-heading" className="story-transition story-transition--ingredients ingredient-chapter">
       <div data-story-seam className="story-seam" aria-hidden="true" />
-      <Container className="ingredients-layout" data-reveal-group>
-        <SectionHeading id="ingredients-heading" data-reveal>What’s inside</SectionHeading>
-        <dl className="ingredient-list">
-          {products.map((product) => (
-            <div key={product.id} data-reveal>
-              <dt className="text-sm font-bold">{product.name}</dt>
-              <dd className="mt-2 font-serif text-product leading-tight">{product.ingredients}</dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
+      <figure className="ingredient-chapter__frame" data-reveal-group>
+        <h2 id="ingredients-heading" className="chapter-display ingredient-chapter__title" data-reveal>
+          <span>Good Things</span>{' '}<span>Inside.</span>
+        </h2>
+        <IngredientField placements={editorialIngredientScene} appearance="editorial" />
+        <figcaption className="ingredient-chapter__caption">
+          <span className="ingredient-chapter__label">
+            <strong>All Treasure Mix</strong>
+            <span>Seven ingredients, one mix.</span>
+          </span>
+          <span className="ingredient-chapter__note">Illustrative ingredient photography</span>
+        </figcaption>
+      </figure>
     </section>
   )
 }

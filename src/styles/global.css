@@ -1,14 +1,8 @@
 @import "tailwindcss" source("../");
 @import "./hero.css";
 @import "./productShowcase.css";
+@import "./closingSections.css";
 @source "../../index.html";
-
-@font-face {
-  font-family: "Playfair Display";
-  src: url("../assets/fonts/playfair-display-latin.woff2") format("woff2");
-  font-weight: 400 900;
-  font-display: swap;
-}
 
 @font-face {
   font-family: "Manrope";
@@ -24,7 +18,6 @@
   --color-copper: #b66a28;
   --color-gold: #eaa522;
   --color-dark: #21160f;
-  --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-display: clamp(2.75rem, 1.8rem + 4.75vw, 6rem);
@@ -51,10 +44,6 @@
 
   body {
     @apply bg-canvas font-sans text-body leading-relaxed text-ink antialiased;
-  }
-
-  h1, h2, h3 {
-    @apply font-serif;
   }
 
   :focus-visible {
@@ -105,43 +94,6 @@
     text-transform: uppercase;
   }
 
-  .story-heading {
-    font-size: clamp(2.75rem, 1.8rem + 3.3vw, 5rem);
-  }
-
-  .ingredients-layout,
-  .story-layout {
-    display: grid;
-    align-items: center;
-    gap: var(--spacing-grid);
-  }
-
-  .ingredient-list {
-    display: grid;
-    gap: var(--spacing-grid);
-    border-top: 1px solid color-mix(in srgb, var(--color-copper) 45%, transparent);
-    padding-block-start: 1.25rem;
-  }
-
-  .footer-heading {
-    font-size: 1.5rem;
-  }
-
-  @media (width >= 36rem) {
-    .ingredient-list {
-      grid-template-columns: 1fr 1.35fr;
-    }
-  }
-
-  @media (width >= 48rem) {
-    .ingredients-layout {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    }
-
-    .story-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
 }
 
 @layer components {
@@ -190,6 +142,12 @@
   }
 
   @media (width < 48rem) {
+    .floating-ingredient--mobile {
+      display: none;
+    }
+  }
+
+  @media (width < 48rem) {
     .floating-ingredient--foreground {
       width: min(var(--ingredient-width), 3.7rem);
     }
@@ -215,7 +173,7 @@
   }
 
   .story-transition--footer {
-    --seam-color: #673a24;
+    --seam-color: #63401f;
   }
 
   .story-seam {
@@ -229,13 +187,11 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .campaign-pack img,
-    .footer-home .brand-logo {
+    .campaign-pack img {
       transition: scale var(--transition-control) var(--ease-brand);
     }
 
-    .campaign-pack:hover img,
-    .footer-home:hover .brand-logo {
+    .campaign-pack:hover img {
       scale: 1.018;
     }
   }
