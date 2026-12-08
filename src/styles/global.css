@@ -141,7 +141,7 @@
     }
   }
 
-  @media (width < 48rem) {
+  @media (width >= 48rem) {
     .floating-ingredient--mobile {
       display: none;
     }

@@ -252,6 +252,12 @@
     .ingredient-field--hero .floating-ingredient--foreground {
       width: min(calc(var(--ingredient-width) * 0.84), 3.5rem);
     }
+
+    .hero-visual [data-ingredient-id="far-pumpkin"],
+    .hero-visual [data-ingredient-id="high-sunflower"],
+    .hero-visual [data-ingredient-id="right-raisin"] {
+      display: none;
+    }
   }
 
   @media (width >= 48rem) {
@@ -268,32 +274,88 @@
 
   @media (width >= 48rem) {
     .hero-visual [data-ingredient-id="left-cashew"] {
-      left: 0%;
+      left: -4%;
+      top: 70%;
+    }
+
+    .hero-visual [data-ingredient-id="lower-almond"] {
+      left: -27%;
+      top: 82%;
+    }
+
+    .hero-visual [data-ingredient-id="upper-date"] {
+      left: 103%;
+      top: 60%;
+    }
+
+    .hero-visual [data-ingredient-id="far-pumpkin"] {
+      left: -27%;
+      top: 60%;
+    }
+
+    .hero-visual [data-ingredient-id="high-sunflower"] {
+      left: 117%;
+      top: 66%;
+    }
+
+    .hero-visual [data-ingredient-id="right-raisin"] {
+      left: 126%;
+      top: 80%;
+    }
+
+    .hero-visual [data-ingredient-id="lower-golden-raisin"] {
+      left: 140%;
+      top: 82%;
+    }
+  }
+
+  @media (width >= 48rem) and (width < 64rem) {
+    .hero-visual [data-ingredient-id="left-cashew"] {
+      top: 66%;
+    }
+
+    .hero-visual [data-ingredient-id="far-pumpkin"] {
+      left: -18%;
+      top: 48%;
+    }
+
+    .hero-visual [data-ingredient-id="high-sunflower"] {
+      left: 118%;
+      top: 48%;
+    }
+
+    .hero-visual [data-ingredient-id="right-raisin"] {
+      left: 114%;
       top: 64%;
     }
 
     .hero-visual [data-ingredient-id="lower-almond"] {
-      left: 2%;
+      left: -8%;
+      top: 90%;
     }
 
-    .hero-visual [data-ingredient-id="upper-raisin"] {
-      left: 100%;
-      top: 62%;
+    .hero-visual [data-ingredient-id="lower-golden-raisin"] {
+      left: 112%;
     }
+  }
 
-    .hero-visual [data-ingredient-id="far-pumpkin"] {
-      left: 0%;
-      top: 62%;
+  @media (width >= 64rem) and (width < 80rem) {
+    .hero-visual [data-ingredient-id="upper-date"] {
+      left: 105%;
     }
 
     .hero-visual [data-ingredient-id="high-sunflower"] {
-      left: 100%;
-      top: 62%;
+      left: 115%;
     }
 
     .hero-visual [data-ingredient-id="right-raisin"] {
-      left: 100%;
-      top: 66%;
+      left: 118%;
+      top: 80%;
+    }
+
+    .hero-visual [data-ingredient-id="lower-golden-raisin"] {
+      left: 134%;
+      width: min(9.1%, 7.5rem);
     }
   }
 
