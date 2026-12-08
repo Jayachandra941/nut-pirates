@@ -4,7 +4,8 @@ import { products } from '../data/products'
 
 export function Ingredients() {
   return (
-    <section aria-labelledby="ingredients-heading" className="bg-canvas py-section">
+    <section aria-labelledby="ingredients-heading" className="story-transition story-transition--ingredients bg-canvas py-section">
+      <div data-story-seam className="story-seam" aria-hidden="true" />
       <Container className="ingredients-layout" data-reveal-group>
         <SectionHeading id="ingredients-heading" data-reveal>What’s inside</SectionHeading>
         <dl className="ingredient-list">

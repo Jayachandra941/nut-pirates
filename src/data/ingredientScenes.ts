@@ -6,7 +6,6 @@ export const ingredientImages = {
   'sunflower-seeds': { width: 192, height: 206 },
   'golden-raisins': { width: 224, height: 217 },
   'black-raisins': { width: 224, height: 203 },
-  walnut: { width: 300, height: 292 },
 } as const
 
 export type IngredientId = keyof typeof ingredientImages
@@ -35,7 +34,7 @@ const datesScene: readonly IngredientPlacement[] = [
 
 export const brandIngredientScene: readonly IngredientPlacement[] = [
   { id: 'left-cashew', ingredient: 'cashew', left: 3.6, top: 37, width: 17, rotation: -37, layer: 'foreground', drift: 9, duration: 1.88 },
-  { id: 'right-walnut', ingredient: 'walnut', left: 92, top: 65, width: 18, rotation: 21, layer: 'foreground', drift: -11, duration: 2.08 },
+  { id: 'lower-golden-raisin', ingredient: 'golden-raisins', left: 91, top: 67, width: 14, rotation: 27, layer: 'foreground', drift: -10, duration: 2.08 },
   { id: 'lower-almond', ingredient: 'almond', left: 14, top: 82, width: 19, rotation: 38, layer: 'foreground', drift: -8, duration: 1.73 },
   { id: 'upper-raisin', ingredient: 'golden-raisins', left: 94, top: 12, width: 8, rotation: -20, layer: 'background', drift: 6, duration: 1.96 },
   { id: 'far-pumpkin', ingredient: 'pumpkin-seeds', left: 23, top: 13, width: 11, rotation: -47, layer: 'background', drift: 12, duration: 1.55, desktopOnly: true },

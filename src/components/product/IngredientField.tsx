@@ -7,6 +7,11 @@ interface FloatingIngredientProps {
 
 function FloatingIngredient({ placement }: FloatingIngredientProps) {
   const image = ingredientImages[placement.ingredient]
+  const asset = `${import.meta.env.BASE_URL}images/ingredients/${placement.ingredient}`
+  const responsive = image.width > 192
+  const sizes = placement.layer === 'foreground'
+    ? '(max-width: 39.99rem) 3.5rem, (max-width: 63.99rem) 6rem, 7.5rem'
+    : '(max-width: 47.99rem) 2.5rem, 4.5rem'
   const position = {
     '--ingredient-x': `${placement.left}%`,
     '--ingredient-y': `${placement.top}%`,
@@ -27,7 +32,9 @@ function FloatingIngredient({ placement }: FloatingIngredientProps) {
         <div data-ingredient-float>
           <div data-ingredient-tilt>
             <img
-              src={import.meta.env.BASE_URL + `images/ingredients/${placement.ingredient}.webp`}
+              src={`${asset}.webp`}
+              srcSet={responsive ? `${asset}-160.webp 160w, ${asset}.webp ${image.width}w` : undefined}
+              sizes={responsive ? sizes : undefined}
               alt=""
               width={image.width}
               height={image.height}

@@ -43,6 +43,7 @@ function reveal(
 
 function addPointerTilt(art: HTMLElement, selector: string, intensity = 1) {
   const layers = gsap.utils.toArray<HTMLElement>(selector, art)
+    .filter((layer) => layer.getClientRects().length > 0)
   const tilt = layers.map((layer, index) => ({
     x: gsap.quickTo(layer, 'rotationX', { duration: 0.55, ease: 'power3.out' }),
     y: gsap.quickTo(layer, 'rotationY', { duration: 0.55, ease: 'power3.out' }),
@@ -72,6 +73,8 @@ function addPointerTilt(art: HTMLElement, selector: string, intensity = 1) {
     }
   }
 
+  if (!layers.length) return
+
   art.addEventListener('pointermove', move, { passive: true })
   art.addEventListener('pointerleave', reset)
   art.addEventListener('pointercancel', reset)
@@ -100,20 +103,23 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
     const navigation = root.previousElementSibling?.querySelector('[data-hero-navigation]')
     const ingredientFields = gsap.utils.toArray<HTMLElement>('[data-ingredient-field]', root)
     const revealed = new WeakSet<HTMLElement>()
+    const ingredientEntrances = new WeakSet<HTMLElement>()
     const media = gsap.matchMedia(root)
-    let entrancePlayed = false
+    let entrancePlayed = !window.matchMedia(motionAllowed).matches
     let disposed = false
 
     media.add({ motion: motionAllowed, wide: wideScreen, dense: '(min-width: 64rem)' }, (context) => {
       const { motion, wide } = context.conditions ?? {}
       if (!motion) return
 
+      let heroEntrance: gsap.core.Timeline | undefined
       if (!entrancePlayed && intro) {
         entrancePlayed = true
         const { hash } = window.location
         const { top, bottom } = intro.getBoundingClientRect()
         if ((!hash || hash === '#home' || hash === '#main-content') && top < window.innerHeight && bottom > 0) {
           const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } })
+          heroEntrance = entrance
           if (navigation) {
             entrance.from(navigation, {
               y: -9,
@@ -123,28 +129,34 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
             }, 0)
           }
           entrance
-            .from(select('[data-hero-copy]'), {
-              y: wide ? 17 : 9,
+            .from(select('.hero-tagline'), {
+              y: 9,
+              opacity: 0.72,
+              duration: 0.45,
+              clearProps: 'transform,opacity',
+            }, 0.1)
+            .from(select('.hero-title [data-hero-copy]'), {
+              y: wide ? 23 : 10,
               opacity: 0.55,
               duration: wide ? 0.7 : 0.48,
               stagger: wide ? 0.075 : 0.045,
               clearProps: 'transform,opacity',
-            }, 0.08)
+            }, 0.22)
             .from(select('[data-hero-packet]'), {
               y: wide ? 38 : 14,
               rotation: wide ? -5 : -2,
               scale: wide ? 0.94 : 0.97,
-              opacity: 0.65,
+              opacity: 0.82,
               duration: wide ? 0.92 : 0.52,
               stagger: 0.1,
               clearProps: 'transform,opacity',
-            }, 0.2)
+            }, 0.33)
             .from(select('[data-hero-support]'), {
               y: 9,
               opacity: 0.65,
               duration: 0.54,
               clearProps: 'transform,opacity',
-            }, wide ? 0.68 : 0.49)
+            }, wide ? 0.9 : 0.68)
             .to(select('[data-hero-arrow]'), {
               y: 4,
               duration: 0.46,
@@ -156,17 +168,17 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
 
           if (wide) {
             // One gentle rise and return keeps the artwork still once the entrance settles.
-            gsap.to(select('[data-hero-float]'), {
+            entrance.to(select('[data-hero-float]'), {
               y: (index: number) => index === 0 ? -7 : -5,
               rotation: (index: number) => index === 0 ? -1.25 : 1,
-              delay: 0.45,
+              z: (index: number) => index === 0 ? 6 : 4,
               stagger: 0.12,
-              duration: 2.05,
+              duration: 1.92,
               ease: 'sine.inOut',
               yoyo: true,
               repeat: 1,
               clearProps: 'transform',
-            })
+            }, 0.84)
           }
         }
       }
@@ -183,7 +195,9 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
           }, 0)
       }
 
-      for (const field of ingredientFields) addIngredientMotion(field, Boolean(wide))
+      for (const field of ingredientFields) {
+        addIngredientMotion(field, Boolean(wide), ingredientEntrances, heroEntrance)
+      }
 
       for (const group of select('[data-reveal-group]')) {
         const targets = gsap.utils.toArray<HTMLElement>('[data-reveal]', group)
@@ -193,14 +207,25 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
       for (const feature of select('[data-product-feature]')) {
         addCampaignMotion(feature, Boolean(wide))
       }
+
+      const seams = gsap.utils.toArray<HTMLElement>('[data-story-seam]', root)
+      const footerSeam = root.nextElementSibling?.querySelector<HTMLElement>('[data-story-seam]')
+      if (footerSeam) seams.push(footerSeam)
+      for (const seam of seams) {
+        gsap.fromTo(seam, { opacity: 0.72 }, {
+          opacity: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: seam.parentElement, start: 'top bottom', end: 'top 52%', scrub: true },
+        })
+      }
     })
 
     media.add(`${motionAllowed} and ${mouseDesktop}`, () => {
       const cleanup = ingredientFields.map((field) => {
         const stage = field.parentElement
-        return stage ? addPointerTilt(stage, '[data-ingredient-tilt]', 0.8) : undefined
+        return stage && stage !== hero ? addPointerTilt(stage, '[data-ingredient-tilt]', 0.8) : undefined
       })
-      if (hero) cleanup.push(addPointerTilt(hero, '[data-hero-tilt]'))
+      if (hero) cleanup.push(addPointerTilt(hero, '[data-hero-tilt], [data-ingredient-tilt]'))
       return () => cleanup.forEach((dispose) => dispose?.())
     })
 

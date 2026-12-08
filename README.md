@@ -24,11 +24,19 @@ npm run preview -- --host 127.0.0.1
 
 The build checks TypeScript and writes static files to `dist/`. Open the preview URL printed by Vite to verify the production build locally.
 
+## Component and motion architecture
+
+- [SiteLayout.tsx](src/components/layout/SiteLayout.tsx) owns the sticky navigation, main landmark, and footer. [App.tsx](src/App.tsx) composes the hero, product campaigns, ingredients, and story.
+- [ProductFeature.tsx](src/components/product/ProductFeature.tsx) and [ProductImage.tsx](src/components/product/ProductImage.tsx) render both campaigns from typed product data. [IngredientField.tsx](src/components/product/IngredientField.tsx) renders decorative imagery from the scene configuration in [ingredientScenes.ts](src/data/ingredientScenes.ts).
+- [useShowcaseMotion.ts](src/hooks/useShowcaseMotion.ts) scopes the hero timeline and section ScrollTriggers to the site layout. [campaignMotion.ts](src/hooks/campaignMotion.ts) and [ingredientMotion.ts](src/hooks/ingredientMotion.ts) handle product and ingredient depth. Scroll, floating, and pointer effects use separate transform layers. Reduced-motion mode leaves each section in its static layout.
+- Responsive WebP preloads prioritize the two hero packets. Below-the-fold products and decorative imagery use lazy loading. The display font is preloaded, and all fonts are served locally.
+
 ## Manage products and assets
 
 - Edit product names, prices in INR, net weights in grams, quantities, ingredient categories, and descriptions in [src/data/products.ts](src/data/products.ts). The data feeds the hero, product features, and ingredients section. Keep the existing product IDs stable.
 - Keep the supplied originals intact under `assets-original/`. Place approved WebP derivatives in `public/images/products/` using the product ID and the existing 256, 384, 512, and 768 px width naming convention. Preserve the artwork, aspect ratio, and transparency. Update the stored height if the 768 px image dimensions change. See [ASSETS.md](ASSETS.md).
 - Add approved contact and social destinations to `contactLinks` in [src/data/site.ts](src/data/site.ts). The footer omits the external links until they are configured.
+- Keep [ASSET_SOURCES.md](ASSET_SOURCES.md) and the public photo credits in sync when updating ingredient cutouts. The All Treasure Mix scene renders only explicitly approved ingredient associations.
 
 ## Deploy to Vercel
 

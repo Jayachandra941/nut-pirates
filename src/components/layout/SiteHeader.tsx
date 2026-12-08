@@ -54,6 +54,7 @@ export function SiteHeader() {
         </button>
         <nav
           id="site-navigation"
+          data-open={isOpen}
           aria-label="Main navigation"
           className={`header-navigation md:block ${isOpen ? 'block' : 'hidden'}`}
         >

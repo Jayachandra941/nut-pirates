@@ -355,3 +355,40 @@
     }
   }
 }
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-explore,
+    .site-brand .brand-logo,
+    .hero-discover svg {
+      transition: translate var(--transition-control) var(--ease-brand),
+        background-color var(--transition-control) var(--ease-brand);
+    }
+
+    .site-explore:active {
+      translate: 0 1px;
+    }
+
+    @media (hover: hover) {
+      .site-brand:hover .brand-logo,
+      .site-explore:hover {
+        translate: 0 -2px;
+      }
+
+      .hero-discover:hover svg {
+        translate: 0 3px;
+      }
+    }
+
+    @media (width < 48rem) {
+      .header-navigation[data-open="true"] {
+        animation: navigation-enter 160ms var(--ease-brand) both;
+      }
+    }
+  }
+
+  @keyframes navigation-enter {
+    from { opacity: 0.72; translate: 0 -5px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

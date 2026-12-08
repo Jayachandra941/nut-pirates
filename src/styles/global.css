@@ -199,3 +199,44 @@
     }
   }
 }
+
+@layer components {
+  .story-transition {
+    isolation: isolate;
+    position: relative;
+  }
+
+  .story-transition--ingredients {
+    --seam-color: #bc7a49;
+  }
+
+  .story-transition--brand {
+    --seam-color: var(--color-canvas);
+  }
+
+  .story-transition--footer {
+    --seam-color: #673a24;
+  }
+
+  .story-seam {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: min(11rem, 65%);
+    background: linear-gradient(var(--seam-color), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .campaign-pack img,
+    .footer-home .brand-logo {
+      transition: scale var(--transition-control) var(--ease-brand);
+    }
+
+    .campaign-pack:hover img,
+    .footer-home:hover .brand-logo {
+      scale: 1.018;
+    }
+  }
+}

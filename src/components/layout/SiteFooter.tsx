@@ -5,11 +5,12 @@ import { Container } from './Container'
 
 export function SiteFooter() {
   return (
-    <footer id="contact" tabIndex={-1} className="dark-surface bg-dark text-canvas" aria-labelledby="contact-heading">
+    <footer id="contact" tabIndex={-1} className="story-transition story-transition--footer dark-surface bg-dark text-canvas" aria-labelledby="contact-heading">
+      <div data-story-seam className="story-seam" aria-hidden="true" />
       <Container className="py-section">
         <div className="grid gap-grid sm:grid-cols-[1fr_auto]">
           <div>
-            <a href="#home" aria-label={`${brand.name} home`} className="inline-flex items-center gap-3">
+            <a href="#home" aria-label={`${brand.name}, back to top`} className="footer-home inline-flex items-center gap-3">
               <BrandLogo />
               <span aria-hidden="true" className="wordmark">{brand.name}</span>
             </a>

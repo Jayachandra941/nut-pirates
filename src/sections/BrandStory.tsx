@@ -3,7 +3,8 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 
 export function BrandStory() {
   return (
-    <section id="our-story" tabIndex={-1} aria-labelledby="story-heading" className="story-section bg-sand py-section">
+    <section id="our-story" tabIndex={-1} aria-labelledby="story-heading" className="story-transition story-transition--brand story-section bg-sand py-section">
+      <div data-story-seam className="story-seam" aria-hidden="true" />
       <Container className="story-layout" data-reveal-group>
         <div data-reveal>
           <p className="eyebrow">Our Story</p>
