@@ -1,0 +1,84 @@
+# NUT PIRATES
+
+A static, single-page showcase for Dates Treasure and All Treasure Mix. The site uses React, Vite, TypeScript, Tailwind CSS, and GSAP. The production build serves HTML, CSS, JavaScript, images, and fonts from `dist/`.
+
+## Local development
+
+Use Node.js 24.x and npm 10 or later. The production checks used Node.js 24.18.0 and npm 11.16.0.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Use the committed lockfile for repeatable installs. When changing dependencies, update `package.json` and `package-lock.json` together.
+
+## Validate and preview
+
+```sh
+npm run lint
+npm exec -- tsc -b
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+The build checks TypeScript and writes static files to `dist/`. Open the preview URL printed by Vite to verify the production build locally.
+
+## Manage products and assets
+
+- Edit product names, prices in INR, net weights in grams, quantities, ingredient categories, and descriptions in [src/data/products.ts](src/data/products.ts). The data feeds the hero, product features, and ingredients section. Keep the existing product IDs stable.
+- Keep the supplied originals intact under `assets-original/`. Place approved WebP derivatives in `public/images/products/` using the product ID and the existing 256, 384, 512, and 768 px width naming convention. Preserve the artwork, aspect ratio, and transparency. Update the stored height if the 768 px image dimensions change. See [ASSETS.md](ASSETS.md).
+- Add approved contact and social destinations to `contactLinks` in [src/data/site.ts](src/data/site.ts). The footer omits the external links until they are configured.
+
+## Deploy to Vercel
+
+After the owner approves the release, import the Git repository into Vercel and use the repository root as the project root. If the local repository has no commit or remote yet, commit the reviewed source, assets, and lockfile and push them to the owner's chosen Git remote before importing.
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Vite |
+| Node.js version | 24.x |
+| Install command | `npm ci` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+
+[vercel.json](vercel.json) defines the framework and build settings. The site's internal navigation uses URL fragments. The static build needs no server, credentials, or required environment variables. If the final public URL is known, set the existing optional `SITE_URL` at build time to generate absolute Open Graph URLs. [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build)
+
+Approve the first hosted deployment before creating it. Verify the hosted page, anchors, images, and sharing metadata before promoting a preview to production.
+
+## Owner approval before launch
+
+- Confirm the final prices, pack weights, and Dates Treasure count against the packaging being sold.
+- The All Treasure Mix packet artwork visibly states **“5gm Protein”**. Confirm that the claim is substantiated for the final product and confirm its serving basis. Supply approved replacement artwork before launch if the claim cannot be verified.
+- The source ingredient references conflict. Confirm the final ingredient composition and any applicable allergen information against the approved label before publishing additional details. The references are outside the public build.
+
+## Repository layout
+
+```text
+assets-original/         Source artwork and internal ingredient references
+public/
+  images/                Brand and responsive product derivatives
+  robots.txt
+src/
+  assets/fonts/          Self-hosted fonts and licenses
+  components/            Layout, product, and reusable UI
+  data/                  Product and site configuration
+  hooks/                 GSAP and ScrollTrigger setup
+  sections/              Page sections
+  styles/                Global styles and design tokens
+  types/                 Product types
+  utils/                 Responsive image helpers
+  App.tsx
+  main.tsx
+AGENTS.md
+ASSETS.md
+README.md
+index.html
+package.json
+package-lock.json
+eslint.config.js
+tsconfig*.json
+vite.config.ts
+vercel.json
+dist/                    Generated build output, ignored by Git
+```
