@@ -2,6 +2,7 @@ import type { RefObject } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { addCampaignMotion } from './campaignMotion'
 import { addIngredientMotion } from './ingredientMotion'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
@@ -96,6 +97,7 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
     const select = gsap.utils.selector(root)
     const intro = root.querySelector<HTMLElement>('#home')
     const hero = root.querySelector<HTMLElement>('[data-hero-art]')
+    const navigation = root.previousElementSibling?.querySelector('[data-hero-navigation]')
     const ingredientFields = gsap.utils.toArray<HTMLElement>('[data-ingredient-field]', root)
     const revealed = new WeakSet<HTMLElement>()
     const media = gsap.matchMedia(root)
@@ -112,6 +114,14 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
         const { top, bottom } = intro.getBoundingClientRect()
         if ((!hash || hash === '#home' || hash === '#main-content') && top < window.innerHeight && bottom > 0) {
           const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } })
+          if (navigation) {
+            entrance.from(navigation, {
+              y: -9,
+              opacity: 0.65,
+              duration: 0.6,
+              clearProps: 'transform,opacity',
+            }, 0)
+          }
           entrance
             .from(select('[data-hero-copy]'), {
               y: wide ? 17 : 9,
@@ -119,21 +129,36 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
               duration: wide ? 0.7 : 0.48,
               stagger: wide ? 0.075 : 0.045,
               clearProps: 'transform,opacity',
-            }, 0)
+            }, 0.08)
             .from(select('[data-hero-packet]'), {
-              y: wide ? 19 : 9,
+              y: wide ? 38 : 14,
               rotation: wide ? -5 : -2,
               scale: wide ? 0.94 : 0.97,
               opacity: 0.65,
               duration: wide ? 0.92 : 0.52,
               stagger: 0.1,
               clearProps: 'transform,opacity',
-            }, wide ? 0.1 : 0.05)
+            }, 0.2)
+            .from(select('[data-hero-support]'), {
+              y: 9,
+              opacity: 0.65,
+              duration: 0.54,
+              clearProps: 'transform,opacity',
+            }, wide ? 0.68 : 0.49)
+            .to(select('[data-hero-arrow]'), {
+              y: 4,
+              duration: 0.46,
+              ease: 'sine.inOut',
+              repeat: 1,
+              yoyo: true,
+              clearProps: 'transform',
+            }, 1.27)
 
           if (wide) {
             // One gentle rise and return keeps the artwork still once the entrance settles.
             gsap.to(select('[data-hero-float]'), {
               y: (index: number) => index === 0 ? -7 : -5,
+              rotation: (index: number) => index === 0 ? -1.25 : 1,
               delay: 0.45,
               stagger: 0.12,
               duration: 2.05,
@@ -146,6 +171,18 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
         }
       }
 
+      if (intro) {
+        gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: intro, start: 0, end: 'bottom top', scrub: true },
+        })
+          .to(select('[data-hero-type-depth]'), { y: wide ? -96 : -31 }, 0)
+          .to(select('[data-hero-pack-depth]'), {
+            y: (index: number) => (index === 0 ? -1 : -0.7) * (wide ? 60 : 20),
+            rotation: (index: number) => (index === 0 ? -1 : 1) * (wide ? 3 : 1),
+          }, 0)
+      }
+
       for (const field of ingredientFields) addIngredientMotion(field, Boolean(wide))
 
       for (const group of select('[data-reveal-group]')) {
@@ -154,31 +191,7 @@ export function useShowcaseMotion(scope: RefObject<HTMLElement | null>) {
       }
 
       for (const feature of select('[data-product-feature]')) {
-        const art = feature.querySelector<HTMLElement>('[data-product-depth]')
-        const pack = feature.querySelector<HTMLElement>('[data-product-packet]')
-        const wash = feature.querySelector<HTMLElement>('[data-product-wash]')
-        if (!art || !pack || !wash) continue
-
-        reveal(art, [pack], {
-          y: wide ? 16 : 8,
-          scale: wide ? 0.94 : 0.98,
-          rotation: wide ? (feature.classList.contains('product-feature-dark') ? 3 : -3) : 0,
-          opacity: 0.7,
-        }, revealed, wide ? 0.8 : 0.48)
-
-        if (wide) {
-          gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: {
-              trigger: feature,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          })
-            .fromTo(art, { y: -14 }, { y: 14, duration: 1 }, 0)
-            .fromTo(wash, { opacity: 0.12 }, { opacity: 0, duration: 0.48 }, 0)
-        }
+        addCampaignMotion(feature, Boolean(wide))
       }
     })
 

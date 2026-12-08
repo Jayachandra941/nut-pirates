@@ -28,13 +28,13 @@ const datesScene: readonly IngredientPlacement[] = [
       { ingredient: 'date', id: 'upper-left', left: 19, top: 19, width: 15, rotation: -34, layer: 'background', drift: 8, duration: 1.76 },
       { ingredient: 'date', id: 'upper-right', left: 84, top: 25, width: 13, rotation: 42, layer: 'background', drift: -6, duration: 2.12 },
       { ingredient: 'date', id: 'lower-left', left: 12, top: 72, width: 19, rotation: 27, layer: 'foreground', drift: 11, duration: 1.92 },
-      { ingredient: 'date', id: 'lower-right', left: 88, top: 79, width: 23, rotation: -30, layer: 'foreground', drift: -9, duration: 2.24 },
+      { ingredient: 'date', id: 'lower-right', left: 92, top: 79, width: 23, rotation: -30, layer: 'foreground', drift: -9, duration: 2.24 },
       { ingredient: 'date', id: 'outer-left', left: 6, top: 44, width: 10, rotation: -53, layer: 'background', drift: -5, duration: 2.02, desktopOnly: true },
       { ingredient: 'date', id: 'outer-right', left: 94, top: 49, width: 11, rotation: 66, layer: 'background', drift: 7, duration: 1.62, desktopOnly: true },
 ]
 
 export const brandIngredientScene: readonly IngredientPlacement[] = [
-  { id: 'left-cashew', ingredient: 'cashew', left: 6, top: 37, width: 18, rotation: -37, layer: 'foreground', drift: 9, duration: 1.88 },
+  { id: 'left-cashew', ingredient: 'cashew', left: 3.6, top: 37, width: 17, rotation: -37, layer: 'foreground', drift: 9, duration: 1.88 },
   { id: 'right-walnut', ingredient: 'walnut', left: 92, top: 65, width: 18, rotation: 21, layer: 'foreground', drift: -11, duration: 2.08 },
   { id: 'lower-almond', ingredient: 'almond', left: 14, top: 82, width: 19, rotation: 38, layer: 'foreground', drift: -8, duration: 1.73 },
   { id: 'upper-raisin', ingredient: 'golden-raisins', left: 94, top: 12, width: 8, rotation: -20, layer: 'background', drift: 6, duration: 1.96 },

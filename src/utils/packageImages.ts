@@ -1,7 +1,7 @@
 import type { PackageImage } from '../types/product'
 
 export const heroImageSizes =
-  '(min-width: 78rem) 16rem, (min-width: 48rem) 20vw, (min-width: 34rem) 14.6rem, (min-width: 31.25rem) 43.24vw, calc(47vw - 1.175rem)'
+  '(min-width: 64rem) min(24.75vw, 36svh, 23.4rem), (min-width: 48rem) and (max-height: 39.99rem) min(24.75vw, 36svh), (min-width: 34rem) 15.7rem, 46vw'
 
 export function packageSources(image: PackageImage, base: string) {
   return {

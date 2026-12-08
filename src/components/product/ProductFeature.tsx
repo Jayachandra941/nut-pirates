@@ -1,7 +1,5 @@
 import { getProductIngredientScene } from '../../data/ingredientScenes'
 import type { Product } from '../../types/product'
-import { Container } from '../layout/Container'
-import { SectionHeading } from '../ui/SectionHeading'
 import { IngredientField } from './IngredientField'
 import { ProductImage } from './ProductImage'
 
@@ -11,6 +9,11 @@ const formatPrice = new Intl.NumberFormat('en-IN', {
   maximumFractionDigits: 0,
 })
 
+const campaignCopy = {
+  sand: { backdrop: 'DATES', headline: ['Four dates.', 'One treasure.'] },
+  chocolate: { backdrop: 'TREASURE', headline: ['A little bit', 'of everything.'] },
+} as const
+
 interface ProductFeatureProps {
   product: Product
   anchor?: string
@@ -18,7 +21,8 @@ interface ProductFeatureProps {
 
 export function ProductFeature({ product, anchor = product.id }: ProductFeatureProps) {
   const titleId = `product-${product.id}`
-  const isDark = product.stage === 'chocolate'
+  const dark = product.stage === 'chocolate'
+  const copy = campaignCopy[product.stage]
 
   return (
     <section
@@ -26,33 +30,44 @@ export function ProductFeature({ product, anchor = product.id }: ProductFeatureP
       tabIndex={-1}
       data-product-feature
       aria-labelledby={titleId}
-      className={`product-feature ${isDark ? 'product-feature-dark dark-surface' : 'product-feature-light'}`}
+      className={`product-feature ${dark ? 'product-feature-dark dark-surface' : 'product-feature-light'}`}
     >
       <div aria-hidden="true" className="product-wash" data-product-wash />
-      <Container className="feature-layout">
-        <div className="feature-copy" data-reveal-group>
-          <SectionHeading id={titleId} className="feature-heading" data-reveal>{product.name}</SectionHeading>
-          <p data-reveal className="mt-5 max-w-[34ch]">{product.description}</p>
-          <ul data-reveal aria-label="Pack details" className="feature-details mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
-            <li className="feature-price text-2xl tabular-nums">{formatPrice.format(product.priceInr)}</li>
-            <li>{product.netWeightGrams} g</li>
-            {product.quantity && <li>{product.quantity} inside</li>}
-          </ul>
+      <div className="campaign-frame">
+        <div className="campaign-type" data-product-type aria-hidden="true">
+          <span>{copy.backdrop}</span>
         </div>
-        <div className="feature-art">
+        <div className="campaign-copy" data-reveal-group>
+          <h2 id={titleId} className="campaign-name" data-reveal>{product.name}</h2>
+          <p className="campaign-headline" data-reveal>
+            <span>{copy.headline[0]}</span>{' '}
+            <span>{copy.headline[1]}</span>
+          </p>
+        </div>
+        <div className="campaign-stage">
           <IngredientField placements={getProductIngredientScene(product.id)} />
-          <div className="feature-pack" data-product-depth>
-            <div data-product-packet>
-              <ProductImage
-                image={product.image}
-                alt={`${product.name} packaging`}
-                sizes="(min-width: 75rem) 18rem, (min-width: 48rem) 24vw, 12rem"
-                className="w-full"
-              />
+          <div className="campaign-pack" data-product-depth>
+            <div data-product-float>
+              <div data-product-packet>
+                <ProductImage
+                  image={product.image}
+                  alt={`${product.name} packaging`}
+                  sizes="(min-width: 64rem) min(28vw, 42svh), (min-width: 48rem) and (max-height: 39.99rem) 12.2rem, (min-width: 40rem) 18rem, 58vw"
+                  className="w-full"
+                />
+              </div>
             </div>
           </div>
         </div>
-      </Container>
+        <div className="campaign-facts" data-reveal-group>
+          <p className="campaign-price" data-reveal>{formatPrice.format(product.priceInr)}</p>
+          <ul className="campaign-specs" aria-label="Pack details" data-reveal>
+            <li>{product.netWeightGrams} g</li>
+            {product.quantity && <li>{product.quantity} inside</li>}
+          </ul>
+          {dark && <p className="campaign-summary" data-reveal>{product.ingredients}.</p>}
+        </div>
+      </div>
     </section>
   )
 }

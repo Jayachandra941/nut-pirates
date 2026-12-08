@@ -1,8 +1,7 @@
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { brand, navigation } from '../../data/site'
 import { BrandLogo } from './BrandLogo'
-import { Container } from './Container'
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false)
@@ -18,9 +17,10 @@ export function SiteHeader() {
   }, [])
 
   return (
-    <header className="site-header sticky top-0 z-20 bg-canvas text-ink">
-      <Container
-        className="site-header-inner relative flex items-center justify-between gap-4"
+    <header className="site-header sticky top-0 z-20">
+      <div
+        className="site-header-inner"
+        data-hero-navigation
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
         }}
@@ -35,7 +35,7 @@ export function SiteHeader() {
         <a
           href="#home"
           aria-label={`${brand.name} home`}
-          className="inline-flex items-center gap-2.5"
+          className="site-brand"
           onClick={() => setIsOpen(false)}
         >
           <BrandLogo />
@@ -57,21 +57,20 @@ export function SiteHeader() {
           aria-label="Main navigation"
           className={`header-navigation md:block ${isOpen ? 'block' : 'hidden'}`}
         >
-          <ul className="flex flex-col md:flex-row md:items-center md:gap-8">
+          <ul className="site-nav-links">
             {navigation.map(({ href, label }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="flex min-h-11 items-center text-sm font-bold underline-offset-4 hover:underline"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {label}
+              <li key={href} className={href === '#home' || href === '#contact' ? 'md:hidden' : undefined}>
+                <a href={href} onClick={() => setIsOpen(false)}>
+                  {href === '#our-treasures' ? 'The Treasures' : label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-      </Container>
+        <a href="#our-treasures" className="site-explore hidden md:inline-flex">
+          Explore <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </div>
     </header>
   )
 }

@@ -16,6 +16,6 @@ The ingredient references disagree on composition and quantities. Keep both outs
 
 The shared hero and Dates Treasure scene use licensed ingredient photographs. See [ASSET_SOURCES.md](ASSET_SOURCES.md) for the source, treatment, and usage scope of each cutout.
 
-Playfair Display and Manrope are self-hosted as Latin variable WOFF2 files from Fontsource. Their SIL Open Font Licenses are stored beside the files in `src/assets/fonts/`.
+Playfair Display, Manrope, and Barlow Black are self-hosted as Latin WOFF2 files from Fontsource. Their SIL Open Font Licenses are stored beside the files in `src/assets/fonts/`.
 
 Set `SITE_URL` to the public page URL at build time to generate absolute Open Graph page and image URLs. Local builds use the relative share image path and omit the Open Graph page URL.
